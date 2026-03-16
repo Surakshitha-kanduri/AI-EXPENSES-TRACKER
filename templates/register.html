@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register | AI Expense Tracker</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+</div>
+
+<div class="card">
+
+<h1>Create Account</h1>
+<p class="subtitle">Start tracking your expenses</p>
+
+<form action="/register_user" method="POST">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" name="name" placeholder="Enter your name" required>
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" name="email" placeholder="Enter email" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" name="password" placeholder="Create password" required>
+
+<div id="strength-bar"></div>
+<p id="strength-text"></p>
+</div>
+
+<div class="input-group">
+<label>Confirm Password</label>
+<input type="password" name="confirm_password" placeholder="Confirm password" required>
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p class="switch">
+Already have an account?
+<a href="/">Login</a>
+</p>
+
+</div>
+
+<script>
+
+let password = document.getElementById("password");
+let strengthBar = document.getElementById("strength-bar");
+let strengthText = document.getElementById("strength-text");
+
+password.addEventListener("input", function(){
+
+let value = password.value;
+let strength = 0;
+
+if(value.length >= 6) strength++;
+if(value.match(/[A-Z]/)) strength++;
+if(value.match(/[0-9]/)) strength++;
+if(value.match(/[^A-Za-z0-9]/)) strength++;
+
+if(strength === 1){
+
+strengthBar.style.width="25%";
+strengthBar.style.background="red";
+strengthText.innerText="Weak password";
+
+}
+
+else if(strength === 2){
+
+strengthBar.style.width="50%";
+strengthBar.style.background="orange";
+strengthText.innerText="Medium password";
+
+}
+
+else if(strength >= 3){
+
+strengthBar.style.width="100%";
+strengthBar.style.background="green";
+strengthText.innerText="Strong password";
+
+}
+
+else{
+
+strengthBar.style.width="0%";
+strengthText.innerText="";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

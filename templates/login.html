@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | AI Expense Tracker</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background">
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+</div>
+
+<div class="card">
+
+<h1>💰 AI Expense Tracker</h1>
+<p class="subtitle">Track smarter with AI</p>
+<form action="/login_user" method="POST">
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<div class="password-box">
+<input type="password" id="password" name="password" required>
+<span class="toggle" onclick="togglePassword()">👁</span>
+</div>
+</div>
+
+<button type="submit">Login</button>
+
+
+
+<div class="options">
+
+<label class="remember">
+<input type="checkbox"> Remember me
+</label>
+
+<a href="#">Forgot password?</a>
+
+</div>
+
+
+
+</form>
+
+<p class="switch">
+New here?
+<a href="/register">Create account</a>
+</p>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let password = document.getElementById("password");
+
+if(password.type === "password"){
+password.type = "text";
+}else{
+password.type = "password";
+}
+
+}
+
+</script>
+
+
+
+</body>
+</html>
+
+
+</div>
+
+
+
+</form>
+
+<p class="switch">
+New here?
+<a href="/register">Create account</a>
+</p>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let password = document.getElementById("password");
+
+if(password.type === "password"){
+password.type = "text";
+}else{
+password.type = "password";
+}
+
+}
+
+</script>
+
+
+
+</body>
+</html>
+

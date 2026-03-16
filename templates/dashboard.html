@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Dashboard | AI Expense Tracker</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>💰 AI Expense Dashboard</h1>
+
+<p>Track your expenses smartly</p>
+
+<div class="expense-box">
+
+<input type="text" id="expenseInput" placeholder="Enter expense or use voice">
+
+<button class="voice-btn" onclick="startVoice()">🎤</button>
+
+<button onclick="addExpense()">Add</button>
+
+</div>
+
+<ul id="expenseList" class="expenses"></ul>
+
+</div>
+
+<script>
+
+function addExpense(){
+
+let input = document.getElementById("expenseInput");
+let list = document.getElementById("expenseList");
+
+if(input.value !== ""){
+
+let li = document.createElement("li");
+li.textContent = input.value;
+
+list.appendChild(li);
+
+input.value="";
+
+}
+
+}
+
+function startVoice(){
+
+const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.lang = "en-US";
+recognition.start();
+
+recognition.onresult = function(event){
+
+let speech = event.results[0][0].transcript;
+
+document.getElementById("expenseInput").value = speech;
+
+};
+
+}
+
+</script>
+<button onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>
+

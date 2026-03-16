@@ -1,0 +1,329 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+/* animated gradient */
+
+background:linear-gradient(-45deg,#667eea,#764ba2,#ff6ec4,#7873f5);
+background-size:400% 400%;
+
+/* animations */
+
+animation:gradientMove 10s ease infinite, fadeIn 1s ease;
+
+overflow:hidden;
+
+}
+
+/* gradient animation */
+
+@keyframes gradientMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+/* page fade */
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* floating glow circles */
+
+.circle{
+
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+
+}
+
+.c1{
+
+width:300px;
+height:300px;
+
+background:#ff6ec4;
+
+top:-60px;
+left:-60px;
+
+}
+
+.c2{
+
+width:350px;
+height:350px;
+
+background:#7873f5;
+
+bottom:-80px;
+right:-80px;
+
+}
+
+/* GLASS CARD */
+
+.card{
+
+width:380px;
+
+padding:40px;
+
+background:rgba(255,255,255,0.15);
+
+border-radius:20px;
+
+backdrop-filter:blur(20px);
+
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+
+color:white;
+
+text-align:center;
+
+}
+
+/* subtitle */
+
+.subtitle{
+
+font-size:14px;
+opacity:0.9;
+
+margin-bottom:25px;
+
+}
+
+/* inputs */
+
+.input-group{
+
+text-align:left;
+
+margin-bottom:15px;
+
+}
+
+label{
+
+font-size:13px;
+
+}
+
+input{
+
+width:100%;
+
+padding:12px;
+
+margin-top:5px;
+
+border:none;
+
+border-radius:8px;
+
+background:rgba(255,255,255,0.25);
+
+color:white;
+
+outline:none;
+
+}
+
+input::placeholder{
+
+color:#eee;
+
+}
+
+input:focus{
+
+box-shadow:0 0 10px white;
+
+}
+
+/* options */
+
+.options{
+
+display:flex;
+
+justify-content:space-between;
+
+font-size:13px;
+
+margin-bottom:20px;
+
+}
+
+/* PASSWORD TOGGLE */
+
+.password-box{
+
+position:relative;
+
+}
+
+.password-box input{
+
+padding-right:40px;
+
+}
+
+.toggle{
+
+position:absolute;
+
+right:10px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+cursor:pointer;
+
+}
+
+/* BUTTON */
+
+button{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:8px;
+
+background:linear-gradient(135deg,#ff6ec4,#7873f5);
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+/* glowing hover */
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 0 10px #ff6ec4,
+0 0 20px #7873f5,
+0 0 30px #ff6ec4;
+
+}
+
+/* switch link */
+
+.switch{
+
+margin-top:20px;
+
+font-size:14px;
+
+}
+
+.switch a{
+
+color:white;
+
+font-weight:600;
+
+text-decoration:none;
+
+}
+
+/* DASHBOARD */
+
+.dashboard{
+
+width:900px;
+
+background:rgba(255,255,255,0.15);
+
+padding:40px;
+
+border-radius:20px;
+
+backdrop-filter:blur(20px);
+
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+
+color:white;
+
+}
+
+/* expense input */
+
+.expense-box{
+
+margin-top:20px;
+
+display:flex;
+
+gap:10px;
+
+}
+
+/* expense cards */
+
+.expenses li{
+
+margin-top:12px;
+
+background:rgba(255,255,255,0.25);
+
+padding:14px;
+
+border-radius:10px;
+
+backdrop-filter:blur(10px);
+
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+
+transition:0.3s;
+
+}
+
+.expenses li:hover{
+
+transform:scale(1.03);
+
+background:rgba(255,255,255,0.35);
+
+}
